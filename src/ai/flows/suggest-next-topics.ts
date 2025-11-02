@@ -36,14 +36,9 @@ const prompt = ai.definePrompt({
   name: 'suggestNextTopicsPrompt',
   input: {schema: SuggestNextTopicsInputSchema},
   output: {schema: SuggestNextTopicsOutputSchema},
-  prompt: `Suggest {{numSuggestions}} related topics to "{{topic}}".
+  prompt: `You are an expert at creating learning paths. Suggest {{numSuggestions}} topics that are conceptually related to "{{topic}}". The topics should be a logical next step for someone learning about the current topic.
 
-Output the topics as a list. For example:
-
-Suggestions:
-- Topic 1
-- Topic 2
-- Topic 3`,
+  Return your answer as a JSON object with a "suggestions" array.`,
 });
 
 const suggestNextTopicsFlow = ai.defineFlow(
