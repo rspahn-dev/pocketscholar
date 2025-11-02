@@ -28,12 +28,14 @@ export function useBookmarks() {
   };
 
   const addBookmark = useCallback((topic: string) => {
-    updateLocalStorage([...bookmarks, topic]);
-  }, [bookmarks]);
+    if (!bookmarks.includes(topic)) {
+      updateLocalStorage([...bookmarks, topic]);
+    }
+  }, [bookmarks, updateLocalStorage]);
 
   const removeBookmark = useCallback((topic: string) => {
     updateLocalStorage(bookmarks.filter((b) => b !== topic));
-  }, [bookmarks]);
+  }, [bookmarks, updateLocalStorage]);
 
   const isBookmarked = useCallback((topic: string) => {
     return bookmarks.includes(topic);
