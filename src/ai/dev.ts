@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/generate-lesson-from-topic.ts';
+import '@/ai/flows/suggest-next-topics.ts';
+import '@/ai/flows/enable-voice-narration.ts';
