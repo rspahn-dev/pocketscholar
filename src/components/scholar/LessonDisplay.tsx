@@ -10,6 +10,7 @@ import { FlashcardCarousel } from './FlashcardCarousel';
 import { QuizSection } from './QuizSection';
 import { NextTopics } from './NextTopics';
 import { BookmarkButton } from './BookmarkButton';
+import { ReferencesSection } from './ReferencesSection';
 
 interface LessonDisplayProps {
   topic: string;
@@ -46,6 +47,8 @@ export function LessonDisplay({ topic, lesson, suggestions }: LessonDisplayProps
         <FlashcardCarousel flashcards={lesson.flashcards} />
         <Separator />
         <QuizSection quiz={lesson.quiz} />
+        <Separator />
+        <ReferencesSection references={lesson.references} />
         <Separator />
         <NextTopics suggestions={suggestions} />
       </div>

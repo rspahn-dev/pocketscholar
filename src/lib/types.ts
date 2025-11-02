@@ -9,4 +9,8 @@ export interface Lesson {
     question: string;
     answer: string;
   }[];
+  references: {
+    title: string;
+    url: string;
+  }[];
 }

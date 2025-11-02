@@ -21,6 +21,10 @@ const GenerateLessonFromTopicOutputSchema = z.object({
   keyTakeaways: z.array(z.string()).describe('Key takeaways from the explainer.'),
   flashcards: z.array(z.object({question: z.string(), answer: z.string()})).describe('Flashcards for the topic.'),
   quiz: z.array(z.object({question: z.string(), answer: z.string()})).describe('A quiz to test knowledge of the topic.'),
+  references: z.array(z.object({
+    title: z.string().describe('The title of the reference source.'),
+    url: z.string().url().describe('The URL to the reference source.')
+  })).describe('A list of references for further reading from sources like Wikipedia, Britannica, or arXiv.'),
 });
 export type GenerateLessonFromTopicOutput = z.infer<typeof GenerateLessonFromTopicOutputSchema>;
 
@@ -34,7 +38,7 @@ const generateLessonFromTopicPrompt = ai.definePrompt({
   output: {schema: GenerateLessonFromTopicOutputSchema},
   prompt: `You are an AI assistant designed to generate concise lessons on various topics.
 
-  Your goal is to provide a 5-minute explainer, key takeaways, flashcards, and a quiz for the given topic.
+  Your goal is to provide a 5-minute explainer, key takeaways, flashcards, a quiz, and a list of references for the given topic.
 
   Topic: {{{topic}}}
 
@@ -49,6 +53,10 @@ const generateLessonFromTopicPrompt = ai.definePrompt({
     "quiz": [{
       "question": "...",
       "answer": "..."
+    }, ...],
+    "references": [{
+      "title": "...",
+      "url": "..."
     }, ...]
   }
   `,
