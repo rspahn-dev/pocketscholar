@@ -1,10 +1,12 @@
 import { VoiceNarrationButton } from './VoiceNarrationButton';
+import { marked } from 'marked';
 
 interface ExplainerSectionProps {
   explainer: string;
 }
 
 export function ExplainerSection({ explainer }: ExplainerSectionProps) {
+  const htmlContent = marked.parse(explainer);
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -13,7 +15,7 @@ export function ExplainerSection({ explainer }: ExplainerSectionProps) {
       </div>
       <div
         className="prose prose-lg dark:prose-invert max-w-none text-foreground/90"
-        dangerouslySetInnerHTML={{ __html: explainer.replace(/\n/g, '<br />') }}
+        dangerouslySetInnerHTML={{ __html: htmlContent as string }}
       />
     </div>
   );

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { RefreshCw } from 'lucide-react';
+import { marked } from 'marked';
 
 interface FlashcardProps {
   question: string;
@@ -12,6 +13,7 @@ interface FlashcardProps {
 
 export function Flashcard({ question, answer }: FlashcardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const answerHtml = marked.parse(answer);
 
   return (
     <>
@@ -60,7 +62,10 @@ export function Flashcard({ question, answer }: FlashcardProps) {
             <Card className="flex flex-col items-center justify-center text-center w-full h-full p-6 bg-secondary">
               <CardContent className="flex-1 flex flex-col items-center justify-center">
                 <p className="text-sm text-muted-foreground mb-2">Answer</p>
-                <p className="text-lg font-medium">{answer}</p>
+                <div
+                  className="text-lg font-medium prose dark:prose-invert"
+                  dangerouslySetInnerHTML={{ __html: answerHtml as string }}
+                />
               </CardContent>
               <div className="flex items-center text-xs text-muted-foreground">
                 <RefreshCw className="w-3 h-3 mr-1" />
