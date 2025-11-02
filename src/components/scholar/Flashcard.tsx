@@ -39,7 +39,7 @@ export function Flashcard({ question, answer }: FlashcardProps) {
         }
       `}</style>
       <div
-        className="flashcard-container cursor-pointer"
+        className="flashcard-container cursor-pointer group"
         onClick={() => setIsFlipped(!isFlipped)}
         role="button"
         aria-pressed={isFlipped}
@@ -48,7 +48,7 @@ export function Flashcard({ question, answer }: FlashcardProps) {
       >
         <div className={cn('flashcard relative w-full h-full', { 'flashcard-flipped': isFlipped })}>
           <div className="flashcard-front absolute w-full h-full">
-            <Card className="flex flex-col items-center justify-center text-center w-full h-full p-6 bg-card">
+            <Card className="flex flex-col items-center justify-center text-center w-full h-full p-6 bg-card border-2 shadow-lg transition-shadow group-hover:shadow-xl">
               <CardContent className="flex-1 flex flex-col items-center justify-center">
                 <p className="text-sm text-muted-foreground mb-2">Question</p>
                 <div
@@ -63,7 +63,7 @@ export function Flashcard({ question, answer }: FlashcardProps) {
             </Card>
           </div>
           <div className="flashcard-back absolute w-full h-full">
-            <Card className="flex flex-col items-center justify-center text-center w-full h-full p-6 bg-secondary">
+            <Card className="flex flex-col items-center justify-center text-center w-full h-full p-6 bg-secondary border-2 shadow-lg transition-shadow group-hover:shadow-xl">
               <CardContent className="flex-1 flex flex-col items-center justify-center">
                 <p className="text-sm text-muted-foreground mb-2">Answer</p>
                 <div
