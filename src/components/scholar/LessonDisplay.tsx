@@ -11,6 +11,7 @@ import { QuizSection } from './QuizSection';
 import { NextTopics } from './NextTopics';
 import { BookmarkButton } from './BookmarkButton';
 import { ReferencesSection } from './ReferencesSection';
+import { AskScholarAi } from './AskScholarAi';
 
 interface LessonDisplayProps {
   topic: string;
@@ -49,6 +50,8 @@ export function LessonDisplay({ topic, lesson, suggestions }: LessonDisplayProps
         <QuizSection quiz={lesson.quiz} />
         <Separator />
         <ReferencesSection references={lesson.references} />
+        <Separator />
+        <AskScholarAi topic={topic} />
         <Separator />
         <NextTopics suggestions={suggestions} />
       </div>
