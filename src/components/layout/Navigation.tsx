@@ -7,6 +7,7 @@ import { buttonVariants } from '@/components/ui/button';
 
 const navLinks = [
   { href: '/', label: 'Home' },
+  { href: '/history', label: 'History' },
   { href: '/bookmarks', label: 'Bookmarks' },
 ];
 
