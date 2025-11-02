@@ -26,7 +26,12 @@ export function QuizSection({ quiz }: QuizSectionProps) {
           const answerHtml = marked.parse(item.answer);
           return (
             <AccordionItem value={`item-${index}`} key={index}>
-              <AccordionTrigger className="text-left hover:no-underline font-semibold prose dark:prose-invert max-w-full text-start" dangerouslySetInnerHTML={{ __html: questionHtml as string }} />
+              <AccordionTrigger className="text-left hover:no-underline font-semibold text-start">
+                <div
+                  className="prose dark:prose-invert max-w-full text-left"
+                  dangerouslySetInnerHTML={{ __html: questionHtml as string }}
+                />
+              </AccordionTrigger>
               <AccordionContent className="prose dark:prose-invert">
                 <p className="font-medium text-accent">Answer:</p>
                 <div dangerouslySetInnerHTML={{ __html: answerHtml as string }} />
