@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import { Lesson } from '@/lib/types';
 import { useStreak } from '@/hooks/useStreak';
-import { useHistory } from '@/hooks/useHistory';
 import { Separator } from '@/components/ui/separator';
 import { ExplainerSection } from './ExplainerSection';
 import { KeyTakeaways } from './KeyTakeaways';
@@ -20,12 +19,10 @@ interface LessonDisplayProps {
 
 export function LessonDisplay({ topic, lesson, suggestions }: LessonDisplayProps) {
   const { recordVisit } = useStreak();
-  const { addToHistory } = useHistory();
 
   useEffect(() => {
     recordVisit();
-    addToHistory(topic);
-  }, [recordVisit, addToHistory, topic]);
+  }, [recordVisit, topic]);
 
   return (
     <div className="container max-w-4xl mx-auto py-8 md:py-12">
