@@ -16,6 +16,7 @@ import { useState } from 'react';
 
 const navLinks = [
   { href: '/', label: 'Home' },
+  { href: '/stream', label: 'Stream' },
   { href: '/bookmarks', label: 'Bookmarks' },
 ];
 
